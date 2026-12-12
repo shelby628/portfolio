@@ -125,6 +125,38 @@ Accept, or override with a recorded reason
 <p class="note">Trained on synthetic data I generated. It hasn’t been validated on real expense data.</p>
 <a class="btn" href="https://smart-expense-fraud-dashboard.vercel.app/" target="_blank" rel="noopener">Live demo</a><a class="btn" href="https://github.com/shelby628/Smart_Expense_Fraud_dashboard/" target="_blank" rel="noopener">GitHub</a>
 </div></section>
+<section class="case dark" id="salonpos"><div class="wrap">
+<h2>Express Salon POS</h2>
+<p class="lead">Most small salons track money in a notebook and in their heads. I built a point-of-sale system for a hair and nails salon in Kawangware, Nairobi, to replace that.</p>
+<div class="stat">118</div>
+<p class="grey" style="margin:0">automated tests covering the money rules, permissions and the M-Pesa cases</p>
+<div class="cols">
+<div>
+<h3>At the till</h3>
+<p>Staff open a ticket for each customer on their phone, add the services and the stylist for each one, and record the price actually charged, since prices vary from job to job. Payment can be cash, M-Pesa or a mix of both.</p>
+<h3>M-Pesa without the guesswork</h3>
+<p>The app sends a payment request to the customer’s phone through Safaricom’s Daraja API and confirms the payment automatically. A payment that doesn’t match its ticket, like a wrong amount or a reused receipt, goes to a review screen for the owner and is never lost.</p>
+<h3>Records that can’t be rewritten</h3>
+<p>Each service remembers the price and commission rate from the day it was done, so changing a price later never alters past records. Nothing is deleted. Mistakes are voided with a reason, which leaves a clean audit trail.</p>
+<h3>How it’s built</h3>
+<p>Python and Django on SQLite, with separate owner and receptionist roles enforced on the server, login lockout, session timeouts and HTTPS settings.</p>
+</div>
+<div class="flow">
+<b>A ticket is opened</b>
+Services, stylist and the price charged
+<hr>
+<b>The customer pays</b>
+Cash, M-Pesa or both, with a Daraja prompt sent to their phone
+<hr>
+<b>Mismatches go to the owner</b>
+Wrong amounts and reused receipts wait for review
+<hr>
+<b>End of day</b>
+Takings split by cash and M-Pesa, what each stylist earned, what the shop keeps, then stylists marked as paid
+</div>
+</div>
+<p class="note">A working MVP, being prepared for a pilot at one salon.</p>
+</div></section> 
 
 <section class="data" id="analysis"><div class="wrap">
 <h2>Data analysis</h2>
